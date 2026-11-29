@@ -4,7 +4,10 @@
 # commits run every 15 minutes (e.g. KEEP=500 ~= 5 days of history).
 #
 # Run from repo root. Ensure working tree is clean and you have a backup.
-# After running, you must force-push: git push --force-with-lease
+# After running, force-push with an explicit lease against the pre-rewrite remote
+# SHA (filter-branch --all also rewrites refs/remotes/origin/main):
+#   ORIG=$(git rev-parse origin/main)   # capture BEFORE this script
+#   git push --force-with-lease=main:$ORIG origin main
 #
 # Usage: ./scripts/trim-history-last-n.sh [N]
 #   N = number of commits to keep (default: 500)
@@ -57,4 +60,4 @@ echo ""
 echo "=== Done. Commit count and .git size ==="
 git rev-list --count HEAD
 du -sh .git
-echo "Push with: git push --force-with-lease"
+echo "Push with: git push --force-with-lease=main:<pre-rewrite-origin/main-sha> origin main"
