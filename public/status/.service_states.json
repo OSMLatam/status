@@ -48,19 +48,19 @@
     "issue_number": null
   },
   "Terranote-core": {
-    "consecutive_failures": 6803,
+    "consecutive_failures": 6804,
     "last_status": "failed",
     "first_failure_time": "2025-11-22 23:09:12",
     "issue_number": 25
   },
   "Terranote-WhatsApp": {
-    "consecutive_failures": 6803,
+    "consecutive_failures": 6804,
     "last_status": "failed",
     "first_failure_time": "2025-11-22 23:22:59",
     "issue_number": 26
   },
   "Terranote-Telegram": {
-    "consecutive_failures": 6803,
+    "consecutive_failures": 6804,
     "last_status": "failed",
     "first_failure_time": "2025-11-22 23:36:42",
     "issue_number": 27
@@ -72,7 +72,7 @@
     "issue_number": null
   },
   "Notes-api": {
-    "consecutive_failures": 3284,
+    "consecutive_failures": 3285,
     "last_status": "failed",
     "first_failure_time": "2026-03-18 18:36:19",
     "issue_number": 23
@@ -126,6 +126,18 @@
     "issue_number": null
   },
   "Conf-Pretalx": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
+  },
+  "Certificados-listo": {
+    "consecutive_failures": 0,
+    "last_status": "success",
+    "first_failure_time": "",
+    "issue_number": null
+  },
+  "Certificados-estado": {
     "consecutive_failures": 0,
     "last_status": "success",
     "first_failure_time": "",
