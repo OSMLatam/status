@@ -8,6 +8,7 @@ function useSystemStatus() {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState();
     const [lastCheckedAt, setLastCheckedAt] = useState<string>("");
+    const [lastRunAt, setLastRunAt] = useState<string>("");
     const hasLoadedRef = useRef(false);
 
     useEffect(() => {
@@ -33,6 +34,10 @@ function useSystemStatus() {
                     const status = await logs(key);
                     services.push(status);
                 }
+
+                // Fecha de la revisión más reciente según los logs (no la hora del navegador). AC3, 25-dic-2026.
+                const fechas = services.map((item) => item.date).filter((d): d is string => !!d).sort();
+                if (!cancelled && fechas.length) setLastRunAt(fechas[fechas.length - 1]);
 
                 if (services.every((item) => item.status === "success")) {
                     if (!cancelled) {
@@ -88,7 +93,7 @@ function useSystemStatus() {
         };
     }, []);
 
-    return { systemStatus, isLoading, error, lastCheckedAt };
+    return { systemStatus, isLoading, error, lastCheckedAt, lastRunAt };
 }
 
 async function logs(key: string): Promise<ServiceStatus> {

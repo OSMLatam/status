@@ -9,14 +9,18 @@ import { Status } from '../utils/constants';
 
 const ServicesSection: NextPage = () => {
     const [data, isServicesLoading] = useServices();
-    const { systemStatus, isLoading, lastCheckedAt } = useSystemStatus();
+    const { systemStatus, isLoading, lastCheckedAt, lastRunAt } = useSystemStatus();
 
     const formatUTC = (iso: string | undefined) => {
         if (!iso) return "";
         return new Date(iso).toISOString().replace("T", " ").slice(0, 19);
     };
 
-    const displayLastUpdated = lastCheckedAt ? formatUTC(lastCheckedAt) : systemStatus?.datetime;
+    // Mostrar cuándo corrió de verdad la última revisión (logs) y avisar si está vieja. AC3, 25-dic-2026.
+    const displayLastUpdated = lastRunAt || (lastCheckedAt ? formatUTC(lastCheckedAt) : systemStatus?.datetime);
+    const horasSinRevisar = lastRunAt ? (Date.now() - new Date(lastRunAt.replace(" ", "T") + ":00Z").getTime()) / 3600000 : 0;
+    const LIMITE_HORAS = 12;
+    const textoAntiguedad = horasSinRevisar >= 48 ? `${Math.floor(horasSinRevisar / 24)} días` : `${Math.floor(horasSinRevisar)} horas`;
 
     const Icon = () => {
         if (systemStatus?.status === Status.OPERATIONAL) {
@@ -49,11 +53,17 @@ const ServicesSection: NextPage = () => {
                         <p className="ml-3 text-gray-900">{systemStatus?.title}</p>                        
                     </div>
                     <div>
-                        <p className="text-xs text-gray-400">Last checked</p>
+                        <p className="text-xs text-gray-400">Last check / Última revisión</p>
                         <p className="text-xs text-gray-400 text-end ">{displayLastUpdated} UTC</p>
                     </div>
                 </div>
             </div>
+            {horasSinRevisar > LIMITE_HORAS && (
+                <div className="mx-px mt-4 md:ml-80 md:mr-80 rounded-xl p-4 bg-yellow-100 border border-yellow-400 text-yellow-900 text-sm">
+                    <p className="font-semibold">Estado no actualizado desde {lastRunAt} UTC (hace {textoAntiguedad}).</p>
+                    <p>Las revisiones automáticas están detenidas: lo que se ve abajo puede no ser el estado actual. / Status not updated since {lastRunAt} UTC: automatic checks are stopped.</p>
+                </div>
+            )}
             <div className="mx-px mt-10 md:ml-60 md:mr-60">
                 <div className="card-body">
                     {
