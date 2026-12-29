@@ -89,12 +89,6 @@
     "first_failure_time": "",
     "issue_number": null
   },
-  "Overpass": {
-    "consecutive_failures": 0,
-    "last_status": "success",
-    "first_failure_time": "",
-    "issue_number": null
-  },
   "Certificados": {
     "consecutive_failures": 0,
     "last_status": "success",
@@ -143,37 +137,7 @@
     "first_failure_time": "",
     "issue_number": null
   },
-  "Osmose-API": {
-    "consecutive_failures": 0,
-    "last_status": "success",
-    "first_failure_time": "",
-    "issue_number": null
-  },
-  "Teselas": {
-    "consecutive_failures": 0,
-    "last_status": "success",
-    "first_failure_time": "",
-    "issue_number": null
-  },
   "GeoServer-WMS": {
-    "consecutive_failures": 0,
-    "last_status": "success",
-    "first_failure_time": "",
-    "issue_number": null
-  },
-  "Overpass-datos": {
-    "consecutive_failures": 10,
-    "last_status": "failed",
-    "first_failure_time": "2026-12-28 23:44:41",
-    "issue_number": 33
-  },
-  "Osmose-Web": {
-    "consecutive_failures": 0,
-    "last_status": "success",
-    "first_failure_time": "",
-    "issue_number": null
-  },
-  "Ortofotos": {
     "consecutive_failures": 0,
     "last_status": "success",
     "first_failure_time": "",

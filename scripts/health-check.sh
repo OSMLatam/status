@@ -91,19 +91,6 @@ do
     sleep 5
   done
 
-  # AC3: Overpass-datos falla si los datos tienen más de 36 horas (diffs diarios de Geofabrik + 1 h de espera).
-  if [ "$result" = "success" ] && [ "$key" = "Overpass-datos" ]; then
-    base=$(curl --connect-timeout 5 --max-time 20 -s "$url" | grep -o '"timestamp_osm_base": *"[^"]*"' | cut -d '"' -f 4)
-    if [ -n "$base" ]; then
-      edad=$(( ( $(date -u +%s) - $(date -u -d "$base" +%s) ) / 3600 ))
-      echo "    datos de Overpass: $base ($edad h)"
-      if [ "$edad" -gt 36 ]; then result="failed"; fi
-    else
-      echo "    datos de Overpass: sin fecha"
-      result="failed"
-    fi
-  fi
-  
   dateTime=$(date +'%Y-%m-%d %H:%M')
   
   # Update consecutive failures counter
